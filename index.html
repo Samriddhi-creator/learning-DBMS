@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Roll Search</title>
+</head>
+<body>
+
+    <h2>Search Student Roll Number</h2>
+
+    <input type="text" id="nameInput" placeholder="Enter student name">
+    <button onclick="searchStudent()">Search</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function searchStudent() {
+            let name = document.getElementById("nameInput").value;
+
+            fetch("students.php?name=" + name)
+            .then(response => response.json())
+            .then(data => {
+
+                if (data.length === 0) {
+                    document.getElementById("result").innerHTML = "No student found";
+                } else {
+                    let output = "";
+                    data.forEach(student => {
+                        output += student.stud_name + " - " + student.ROLLno + "<br>";
+                    });
+                    document.getElementById("result").innerHTML = output;
+                }
+
+            })
+            .catch(error => {
+                document.getElementById("result").innerHTML = "Error fetching data";
+            });
+        }
+    </script>
+
+</body>
+</html>
